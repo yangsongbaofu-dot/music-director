@@ -1,4 +1,4 @@
-# Domestic and International Chart Arrangement Matrix (v2.0)
+# Domestic and International Chart Arrangement Matrix (v2.1)
 
 This reference distills commercial songwriting, pacing, harmonic, vocal casting, short-video audio-visual sync, and instrumentation benchmarks across mainstream public charts: Billboard Hot 100, Spotify Global, QQ Music Hot Chart, NetEase Cloud Music Hot Chart, and Douyin Hot Chart.
 
@@ -10,12 +10,15 @@ Modern streaming and short-video algorithms reward fast sonic hooks and tight st
 - **Intro Length**: 2-4 bars (5-10 seconds). Vocals should enter by 0:15 unless a deliberate cinematic/instrumental motif carries the opening.
 - **Time to First Chorus**: Under 45-60 seconds. If a draft has two 8-bar verses before Chorus 1 and crosses 1:00, merge the strongest lines into a single tighter Verse + Pre-Chorus.
 - **Short-Video / Douyin Hook Window**: Design at least one 8-bar Chorus or Post-Chorus segment (15-25 seconds) that works standalone as a complete emotional and rhythmic loop.
-- **4/4 Bar-to-Second Math**:
-  `Duration (seconds) = Bars * 240 / BPM`
-  - At 120 BPM: 4 bars = 8.0s, 8 bars = 16.0s, 16 bars = 32.0s.
-  - At 100 BPM: 4 bars = 9.6s, 8 bars = 19.2s, 16 bars = 38.4s.
-  - At 96 BPM: 4 bars = 10.0s, 8 bars = 20.0s, 16 bars = 40.0s.
-  - At 75 BPM (Ballad): 4 bars = 12.8s, 8 bars = 25.6s.
+- **Multi-Meter Bar-to-Second Math** (DAW quarter-note BPM convention):
+  - **4/4**: `Duration (s) = Bars * 240 / BPM`
+    - At 120 BPM: 4 bars = 8.0s, 8 bars = 16.0s, 16 bars = 32.0s.
+    - At 100 BPM: 4 bars = 9.6s, 8 bars = 19.2s, 16 bars = 38.4s.
+    - At 96 BPM: 4 bars = 10.0s, 8 bars = 20.0s, 16 bars = 40.0s.
+    - At 75 BPM (Ballad): 4 bars = 12.8s, 8 bars = 25.6s.
+  - **3/4 (Waltz Ballad) & 6/8 (Slow Sway R&B / Folk)**: `Duration (s) = Bars * 180 / BPM`
+    - At 90 BPM (`3/4`): 4 bars = 8.0s, 8 bars = 16.0s.
+    - At 120 BPM (`6/8`): 4 bars = 6.0s, 8 bars = 12.0s, 12 bars = 18.0s.
 
 ## 2. Standard Hit Song Structures
 
@@ -66,3 +69,15 @@ Prevent muddy mixes and static loops by allocating instruments across five frequ
 | **Mid / Vocal Pocket (500 Hz-2.5 kHz)** | Lead Vocal, Snare body, Main Riff | Lead vocal front-and-center; minimal competing melodies | Lead vocal + doubled octave/harmony; call-and-response riff in gaps |
 | **High-Mid (2.5-6 kHz)** | Electric guitar chime, Celesta, Guzheng, Strings | Subtle rhythmic texture or ear candy | Wide stereo layers (strings, synth leads, stacked BGVs) |
 | **Air / Top (6-16 kHz)** | Hi-hats, Sleigh bells, Shakers, Cymbals, Reverb tail | Soft shaker or intimate close-mic room air | Open hi-hats, crash transitions, shimmering reverb/delay throws |
+
+## 6. Commercial Vocal Comfort Range & Key Selection Table
+
+Choose song keys deliberately so Verse storytelling sits relaxed in chest voice while the Chorus climax lands squarely in the singer's resonant sweet spot (avoiding strained karaoke jumps):
+
+| Vocal Casting | Verse Comfort Zone | Chorus Climax Sweet Spot | Recommended Commercial Keys | Production Notes |
+| :--- | :---: | :---: | :--- | :--- |
+| **Female Pop / R&B Lead** | `G3 – A4` | `C5 – E5` | `F`, `G`, `Ab`, `A` Major (`Dm`, `Em`, `Fm`) | Warm breathy chest in Verse; bright open vowels (`a`/`ang`) on `C5–D5` |
+| **Male Pop / Ballad Lead** | `C3 – D4` | `F4 – A4` | `C`, `D`, `Eb`, `E` Major (`Am`, `Bm`, `Cm`) | Keep sustained belt <= `G4–A4`; use falsetto touch for `Bb4–C5` |
+| **Male + Female Duet** | M: `D3–E4` / F: `A3–B4` | Octave split (`G4` / `D5`) or 3rd/6th harmony | `G` Major (`Em`), `A` Major (`F#m`), `D` Major (`Bm`) | Shared tonic lets male sing Verse an octave below or transpose Verse 2 up a 4th/5th via pivot chord |
+| **Guofeng / Ethereal Falsetto** | `A3 – B4` (F) / `D3 – E4` (M) | Head voice `E5 – G5` (F) / `A4 – C5` (M) | `D`, `E`, `G` Major (Pentatonic 宫/羽 modes) | Leave extra High-Mid space around Dizi/Guzheng so airy head-voice stays intelligible |
+| **Youth / Group Choir Tag** | `C4 – C5` | `A4 – D5` (unison sing-along) | `C`, `F`, `G` Major | Keep melody strictly diatonic with <= 1-octave span for effortless audience sing-along |
