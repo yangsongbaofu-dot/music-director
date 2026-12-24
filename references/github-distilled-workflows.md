@@ -1,0 +1,42 @@
+# Distilled GitHub Open-Source Music-AI Workflows (v2.0)
+
+This reference consolidates proven engineering and production patterns distilled from mature open-source music-AI repositories on GitHub.
+
+## 1. Modular Music Production Skills (Distilled from Vocaler-AI/music-skills)
+
+Break complex music direction into explicit functional passes so no musical dimension is hand-waved:
+
+- **Mood-to-Music Translation**: Convert a scene, story, or visual cue into concrete musical parameters: target BPM, key/mode, primary instruments, rhythmic groove, and mix texture.
+- **Instrument Selector (Role + Register + Articulation)**: Never list instruments without assigning each one a job. Example: "Upright bass (low register, warm plucked quarter notes) + Rhodes Mk1 (low-mid, sustained seventh chords) + Dry brush snare (mid-high, swung ghost notes)."
+- **Arrangement Advisor**: Turn a static 4-bar loop into a full song by specifying entry/exit points, filter sweeps, Pre-Chorus drum dropouts, SFX cut-points, and counter-melodies in Verse 2.
+- **Model-Aware Prompt Formatting**: Adapt output syntax to the target engine:
+  - **Suno (v4.5 / v5 / v6)**: Structured categorical style prompt (concise, under 1000 chars), separate `Exclude Styles`, bracketed meta-tags inside the Lyrics box.
+  - **ACE-Step (Open-Source Local Model)**: Comma-separated descriptive tags/genre/scene in `Tags`, lowercase structural tags (`[verse]`, `[chorus]`, `[bridge]`) in `Lyrics`, explicit `Duration` in seconds, and `only_lyrics` vs `remix` mode for iterative repainting.
+  - **Udio / Mureka**: Lead with primary genre + vocal gender + mood tags, use short 30-second structural extension chunks, and place explicit instrumental cues (`[Instrumental Break]`, `[Key Change]`) between sections.
+  - **DAW / Agentic DAW (Distilled from Stratawright)**: Group tracks into clear submix buses (Drums, Bass, Harmony/Keys, Guitars/Plucks, Leads/Hooks, Lead Vocal, Duet/BGVs, SFX/Risers) with pan, filter automation, and drop-out markers.
+
+## 2. AI Music Prompt Engineering Mental Model (Distilled from mttkllr/suno-field-guide)
+
+Understand how generative audio models interpret text so prompts produce reliable studio-grade demos:
+
+- **Probabilistic Style-Mesh**: Models do not obey instructions hierarchically; they blend co-occurring training tags and gravitate toward statistically dominant defaults (especially generic pop).
+- **Escaping Genre Gravity Wells**:
+  - Use **explicit exclusions** to push away unwanted defaults (e.g., exclude "generic pop, heavy EDM drop, overly polished autotune, church organ").
+  - Use **strategic contrast** or specific era/production anchors (e.g., "2020s warm tape-saturated Mandopop R&B" instead of "pop").
+- **The 7-Element Prompt Formula**:
+  `[GENRE] + [TEMPO/BPM] + [MOOD] + [SPECIFIC INSTRUMENTS] + [VOCAL STYLE] + [ERA] + [PRODUCTION TEXTURE]`
+  Example: `Warm Mandopop R&B, 100 BPM, uplifting cozy healing mood, sparkling celesta and Rhodes Mk1 electric piano with bouncy R&B kick and round electric bass, clear breathy young female Mandarin vocals, 2020s polished studio production, crisp wide chorus mix.`
+- **Instrument Specificity**: Name the playing technique, tone, and gear texture (e.g., "fingerstyle nylon acoustic guitar", "analog Juno-106 chorus pad", "crisp 808 glide") rather than generic instrument names.
+- **Prompt Adherence Decay (30-60s Rule)**: Adherence is strongest in the first 30-60 seconds. Front-load defining sonic elements in the opening, and for full songs (>2:00), recommend generating a tight 60-second Verse+Chorus seed first and completing the song via **Extend** or **Assemble-From-Parts**.
+- **Standard Build Progressions**:
+  - Ballad: `Gentle -> Building -> Powerful -> Emotional Release`
+  - EDM / Dance: `Ambient -> Rising -> Drop -> Explosive`
+  - Rock / Band: `Clean -> Driven -> Heavy -> Anthemic`
+  - Festive / Healing Pop: `Intimate Bell/Keys -> Cozy Groove -> Half-Beat Dropout -> Bright Choir Lift`
+
+## 3. Research, Copyright Safety, and Brief Structure (Distilled from nwp/suno-song-creator-plugin and paperfoot/suno-cli)
+
+- **Research-Driven Pattern Extraction**: When referencing real songs, extract structural metrics (syllables per line, rhyme scheme, section bar counts, chord progression, emotional arc, vocal delivery) rather than copying lyrics or melodies.
+- **Strict Copyright-Safe Style Descriptions**: Never write artist names, band names, producer names, or album/song titles into AI style prompts. Translate them into objective musical attributes.
+- **Offline Musical Brief Checklist**: Ensure every production brief explicitly defines BPM, time signature/meter, groove/feel, vocal casting, delivery, instrumentation, arrangement arc, SFX cut-points, mix/production aesthetic, and exclusions.
+- **Independent QA Review Loop**: Separate creation from critique. Run `scripts/song_audit.py` plus the 10-point rubric to verify timing, copyright safety, AI-slop clichés, syllable balance, rhyme integrity, and style-lyric alignment.
